@@ -11,11 +11,15 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 public interface CustomerProfileRepository extends JpaRepository<CustomerProfile, Long> {
 
     Optional<CustomerProfile> findByUserId(Long userId);
+
+    List<CustomerProfile> findByUserIdIn(Collection<Long> userIds);
 
     Page<CustomerProfile> findByVerificationStatus(VerificationStatus verificationStatus, Pageable pageable);
 

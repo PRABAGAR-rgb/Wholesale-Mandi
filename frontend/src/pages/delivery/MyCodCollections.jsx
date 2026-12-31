@@ -6,6 +6,7 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorMessage from '../../components/common/ErrorMessage';
 import EmptyState from '../../components/common/EmptyState';
 import OrderStatusBadge from '../../components/orders/OrderStatusBadge';
+import ExportDeliveryReportButton from '../../components/delivery/ExportDeliveryReportButton';
 import { deliveryOpsService } from '../../services/deliveryOpsService';
 import { ROUTES } from '../../constants/routes';
 import { formatCurrency } from '../../utils/currencyFormatter';
@@ -45,6 +46,17 @@ export default function MyCodCollections() {
       navItems={DELIVERY_NAV}
     >
       <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-100 bg-white px-5 py-3.5 shadow-xs">
+          <div>
+            <h2 className="font-display text-sm font-bold text-dark">COD Collection &amp; Settlement Statement</h2>
+            <p className="text-xs text-muted">Download itemized COD cash handovers and settlement references.</p>
+          </div>
+          <ExportDeliveryReportButton
+            defaultFilters={{ paymentMethod: 'CASH_ON_DELIVERY' }}
+            reportLinkState={{ paymentMethod: 'CASH_ON_DELIVERY' }}
+            onError={setError}
+          />
+        </div>
         {error && <ErrorMessage message={error} onRetry={loadCod} />}
         {loading ? (
           <LoadingSpinner label="Loading COD ledger..." />

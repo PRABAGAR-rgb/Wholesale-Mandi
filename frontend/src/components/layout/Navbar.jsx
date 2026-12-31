@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { changeAppLanguage } from '../../i18n/i18n';
 import {
+  Bell,
   ChevronDown,
+  ClipboardList,
   Heart,
   LayoutDashboard,
   Leaf,
@@ -12,6 +14,7 @@ import {
   Menu,
   Search,
   Shield,
+  ShieldCheck,
   ShoppingCart,
   User,
   UserPlus,
@@ -33,6 +36,7 @@ export default function Navbar() {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [cartPreviewOpen, setCartPreviewOpen] = useState(false);
+  const profileMenuRef = useRef(null);
 
   const navigate = useNavigate();
   const { i18n } = useTranslation();
@@ -43,6 +47,28 @@ export default function Navbar() {
   const isCustomer = hasRole(ROLES.CUSTOMER);
   const showShoppingActions = !isAuthenticated || isCustomer;
   const dashboardPath = getDefaultDashboardPath();
+
+  useEffect(() => {
+    if (!profileMenuOpen) return undefined;
+    const handleOutsideClick = (event) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
+        setProfileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setProfileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick, { passive: true });
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [profileMenuOpen]);
 
   const handleLogout = async () => {
     setProfileMenuOpen(false);
@@ -140,7 +166,10 @@ export default function Navbar() {
                 <div className="relative">
                   <button
                     type="button"
-                    onClick={() => setCartPreviewOpen((prev) => !prev)}
+                    onClick={() => {
+                      setCartPreviewOpen((prev) => !prev);
+                      setProfileMenuOpen(false);
+                    }}
                     aria-label="Shopping cart preview"
                     aria-expanded={cartPreviewOpen}
                     className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-dark transition hover:bg-mint-bg hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -175,74 +204,144 @@ export default function Navbar() {
                 </Link>
               </div>
             ) : (
-              <div className="relative hidden sm:block">
+              <div ref={profileMenuRef} className="relative">
                 <button
                   type="button"
-                  onClick={() => setProfileMenuOpen((p) => !p)}
+                  onClick={() => {
+                    setProfileMenuOpen((p) => !p);
+                    setCartPreviewOpen(false);
+                    setMobileMenuOpen(false);
+                  }}
+                  aria-haspopup="menu"
                   aria-expanded={profileMenuOpen}
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-mint-bg/60 px-3 py-1.5 text-sm font-semibold text-dark transition hover:bg-mint-bg cursor-pointer"
+                  aria-controls="navbar-profile-dropdown"
+                  aria-label={`${user?.fullName || 'Account'} profile menu`}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 sm:gap-2 rounded-xl border border-emerald-200 bg-mint-bg/70 px-2 sm:px-3 py-1.5 text-sm font-semibold text-dark transition hover:bg-mint-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
                 >
                   <ProfileAvatar src={user?.profileImageUrl} fullName={user?.fullName} size="sm" />
-                  <span className="max-w-[110px] truncate">{user?.fullName}</span>
-                  <ChevronDown className="h-4 w-4 text-muted" aria-hidden="true" />
+                  <User className="h-3.5 w-3.5 shrink-0 text-primary hidden xs:inline sm:inline" aria-hidden="true" />
+                  <span className="max-w-[78px] sm:max-w-[120px] truncate text-xs sm:text-sm">
+                    {user?.fullName}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${
+                      profileMenuOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
                 </button>
 
-                {profileMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-gray-100 bg-white p-1.5 shadow-xl">
-                    <Link
-                      to={dashboardPath}
-                      onClick={() => setProfileMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-primary hover:bg-mint-bg"
-                    >
-                      <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-                      My Dashboard
-                    </Link>
-                    <Link
-                      to={ROUTES.PROFILE}
-                      onClick={() => setProfileMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-dark hover:bg-mint-bg"
-                    >
-                      <User className="h-4 w-4" aria-hidden="true" />
-                      My Profile
-                    </Link>
-                    {isCustomer && (
-                      <>
-                        <Link
-                          to={ROUTES.WISHLIST}
-                          onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-dark hover:bg-mint-bg"
-                        >
-                          <Heart className="h-4 w-4" aria-hidden="true" />
-                          Saved Wishlist
-                        </Link>
-                        <Link
-                          to={ROUTES.PROFILE_ADDRESSES}
-                          onClick={() => setProfileMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-dark hover:bg-mint-bg"
-                        >
-                          <MapPin className="h-4 w-4" aria-hidden="true" />
-                          Saved Addresses
-                        </Link>
-                      </>
-                    )}
-                    <Link
-                      to={ROUTES.PROFILE_SECURITY}
-                      onClick={() => setProfileMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-dark hover:bg-mint-bg"
-                    >
-                      <Shield className="h-4 w-4" aria-hidden="true" />
-                      Account Security
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-danger hover:bg-red-50 cursor-pointer"
-                    >
-                      <LogOut className="h-4 w-4" aria-hidden="true" />
-                      Logout
-                    </button>
+                <div
+                  id="navbar-profile-dropdown"
+                  role="menu"
+                  aria-label="Customer Account Navigation"
+                  aria-hidden={!profileMenuOpen}
+                  className={`absolute right-0 top-full mt-2 z-50 w-64 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-2xl border border-emerald-100 bg-white p-1.5 shadow-xl ring-1 ring-black/5 transition-all duration-200 ease-out ${
+                    profileMenuOpen
+                      ? 'opacity-100 scale-100 translate-y-0 visible pointer-events-auto'
+                      : 'opacity-0 scale-95 -translate-y-1 invisible pointer-events-none'
+                  }`}
+                >
+                  <div className="mb-1 flex items-center gap-2.5 rounded-xl bg-mint-bg/50 px-3 py-2.5">
+                    <ProfileAvatar src={user?.profileImageUrl} fullName={user?.fullName} size="sm" />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                        {isCustomer ? 'Customer Account' : 'Signed In'}
+                      </p>
+                      <p className="truncate text-xs text-muted">{user?.email}</p>
+                    </div>
                   </div>
-                )}
+
+                  <Link
+                    to={dashboardPath}
+                    role="menuitem"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-semibold text-primary transition-colors hover:bg-mint-bg"
+                  >
+                    <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    My Dashboard
+                  </Link>
+                  <Link
+                    to={ROUTES.PROFILE}
+                    role="menuitem"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-medium text-dark transition-colors hover:bg-mint-bg hover:text-primary"
+                  >
+                    <User className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    My Profile
+                  </Link>
+
+                  {isCustomer && (
+                    <>
+                      <Link
+                        to={ROUTES.CUSTOMER_ORDERS}
+                        role="menuitem"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-medium text-dark transition-colors hover:bg-mint-bg hover:text-primary"
+                      >
+                        <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        My Orders
+                      </Link>
+                      <Link
+                        to={ROUTES.WISHLIST}
+                        role="menuitem"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-medium text-dark transition-colors hover:bg-mint-bg hover:text-primary"
+                      >
+                        <Heart className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        Wishlist
+                      </Link>
+                      <Link
+                        to={ROUTES.PROFILE_ADDRESSES}
+                        role="menuitem"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-medium text-dark transition-colors hover:bg-mint-bg hover:text-primary"
+                      >
+                        <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        My Addresses
+                      </Link>
+                    </>
+                  )}
+
+                  <Link
+                    to={ROUTES.PROFILE_SECURITY}
+                    role="menuitem"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-medium text-dark transition-colors hover:bg-mint-bg hover:text-primary"
+                  >
+                    <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Account Security
+                  </Link>
+                  <Link
+                    to={ROUTES.ACCOUNT_NOTIFICATIONS}
+                    role="menuitem"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-medium text-dark transition-colors hover:bg-mint-bg hover:text-primary"
+                  >
+                    <Bell className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Email Preferences
+                  </Link>
+                  <Link
+                    to={ROUTES.ACCOUNT_PRIVACY}
+                    role="menuitem"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-medium text-dark transition-colors hover:bg-mint-bg hover:text-primary"
+                  >
+                    <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Privacy &amp; Data
+                  </Link>
+
+                  <div className="my-1 border-t border-gray-100" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handleLogout}
+                    className="flex min-h-[40px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm sm:text-xs font-semibold text-danger transition-colors hover:bg-red-50 cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Logout
+                  </button>
+                </div>
               </div>
             )}
 

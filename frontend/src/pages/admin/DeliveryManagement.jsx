@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CheckCircle2, Clock, PlusCircle, ShieldAlert, Truck, UserPlus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, Clock, FileSpreadsheet, PlusCircle, ShieldAlert, Truck, UserPlus } from 'lucide-react';
 import DashboardLayout from '../../components/dashboard/DashboardLayout';
 import StatCard from '../../components/dashboard/StatCard';
 import { ADMIN_NAV } from '../../components/dashboard/dashboardNavConfig';
@@ -143,8 +144,15 @@ export default function DeliveryManagement() {
               <PlusCircle className="h-3.5 w-3.5" /> Create Dispatch
             </button>
           </div>
-          <select
-            value={statusFilter}
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to={ROUTES.ADMIN_DELIVERY_REPORTS}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-mint-bg px-3.5 py-2 text-xs font-semibold text-primary hover:bg-emerald-100"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5" /> Partner Reports
+            </Link>
+            <select
+              value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
               setPage(0);
@@ -158,6 +166,7 @@ export default function DeliveryManagement() {
             <option value="DELIVERED">Delivered</option>
             <option value="DELIVERY_FAILED">Failed</option>
           </select>
+          </div>
         </div>
 
         {feedback && <div className="rounded-xl border border-emerald-200 bg-mint-bg p-3 text-sm text-primary">{feedback}</div>}

@@ -19,6 +19,9 @@ public interface CodCollectionRepository extends JpaRepository<CodCollection, Lo
     @EntityGraph(attributePaths = {"order", "delivery", "deliveryPartner", "deliveryPartner.user"})
     Page<CodCollection> findByDeliveryPartnerIdOrderByCollectedAtDesc(Long deliveryPartnerId, Pageable pageable);
 
+    @EntityGraph(attributePaths = {"order", "delivery"})
+    List<CodCollection> findByDeliveryPartnerIdOrderByCollectedAtDesc(Long deliveryPartnerId);
+
     @EntityGraph(attributePaths = {"order", "delivery", "deliveryPartner", "deliveryPartner.user"})
     @Query("""
             SELECT c FROM CodCollection c

@@ -9,9 +9,14 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
+
 public interface CodSettlementRepository extends JpaRepository<CodSettlement, Long> {
     @EntityGraph(attributePaths = {"deliveryPartner", "deliveryPartner.user", "verifiedBy"})
     Page<CodSettlement> findByDeliveryPartnerIdOrderByCreatedAtDesc(Long partnerId, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"deliveryPartner", "deliveryPartner.user", "verifiedBy"})
+    List<CodSettlement> findByDeliveryPartnerIdOrderBySettlementDateDescCreatedAtDesc(Long partnerId);
 
     @EntityGraph(attributePaths = {"deliveryPartner", "deliveryPartner.user", "verifiedBy"})
     @Query("""

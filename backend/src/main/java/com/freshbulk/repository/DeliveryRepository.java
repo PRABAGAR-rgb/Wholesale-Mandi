@@ -34,6 +34,9 @@ public interface DeliveryRepository extends JpaRepository<Delivery, Long> {
     Page<Delivery> findByDeliveryPartnerIdOrderByCreatedAtDesc(Long deliveryPartnerId, Pageable pageable);
 
     @EntityGraph(attributePaths = {"order", "order.customer", "deliveryPartner", "deliveryPartner.user", "deliveryZone", "deliverySlot"})
+    List<Delivery> findByDeliveryPartnerIdOrderByCreatedAtDesc(Long deliveryPartnerId);
+
+    @EntityGraph(attributePaths = {"order", "order.customer", "deliveryPartner", "deliveryPartner.user", "deliveryZone", "deliverySlot"})
     @Query("""
             SELECT d FROM Delivery d
             WHERE (:status IS NULL OR d.deliveryStatus = :status)
