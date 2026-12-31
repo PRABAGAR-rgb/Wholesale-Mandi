@@ -121,4 +121,44 @@ export const deliveryOpsService = {
     const res = await api.get('/delivery-partner/cod-settlements', { params: cleanParams(params) });
     return res.data?.data;
   },
+
+  // Delivery Partner Reports & Exports
+  getMyDeliveryReport: async (params = {}) => {
+    const res = await api.get('/delivery-partner/reports', { params: cleanParams(params) });
+    return res.data?.data;
+  },
+  exportMyDeliveryReport: async (params = {}) => {
+    const res = await api.get('/delivery-partner/reports/export', {
+      params: cleanParams(params),
+      responseType: 'blob',
+    });
+    return res;
+  },
+  recordMyPrintAudit: async (params = {}) => {
+    const res = await api.post('/delivery-partner/reports/print-audit', null, {
+      params: cleanParams(params),
+    });
+    return res.data;
+  },
+
+  // Admin Delivery Partner Reports Review & Audit Trail
+  getAdminDeliveryPartnerReport: async (partnerProfileId, params = {}) => {
+    const res = await api.get(`/admin/delivery-reports/partner/${partnerProfileId}`, {
+      params: cleanParams(params),
+    });
+    return res.data?.data;
+  },
+  exportAdminDeliveryPartnerReport: async (partnerProfileId, params = {}) => {
+    const res = await api.get(`/admin/delivery-reports/partner/${partnerProfileId}/export`, {
+      params: cleanParams(params),
+      responseType: 'blob',
+    });
+    return res;
+  },
+  getDeliveryReportAuditLogs: async (params = {}) => {
+    const res = await api.get('/admin/delivery-reports/audit-logs', {
+      params: cleanParams(params),
+    });
+    return res.data?.data;
+  },
 };

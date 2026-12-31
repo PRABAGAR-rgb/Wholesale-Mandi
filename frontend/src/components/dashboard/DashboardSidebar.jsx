@@ -169,7 +169,7 @@ export default function DashboardSidebar({
     <>
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden shrink-0 border-r border-gray-100 bg-white transition-all duration-200 lg:block ${
+        className={`hidden shrink-0 border-r border-gray-100 bg-white transition-all duration-200 lg:block print:hidden ${
           collapsed ? 'w-20' : 'w-64'
         }`}
       >
@@ -178,7 +178,7 @@ export default function DashboardSidebar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className="fixed inset-0 z-50 flex lg:hidden print:hidden">
           <div
             className="fixed inset-0 bg-black/40"
             onClick={onCloseMobile}

@@ -73,6 +73,7 @@ export const ROUTES = {
   DELIVERY_DETAILS: '/delivery/assignments/:id',
   DELIVERY_HISTORY: '/delivery/history',
   DELIVERY_COD_COLLECTIONS: '/delivery/cod-collections',
+  DELIVERY_REPORTS: '/delivery/reports',
   DELIVERY_PERFORMANCE: '/delivery/performance',
 
   ADMIN_DASHBOARD: '/admin/dashboard',
@@ -123,6 +124,7 @@ export const ROUTES = {
   ADMIN_DELIVERIES: '/admin/deliveries',
   ADMIN_DELIVERY_DETAILS: '/admin/deliveries/:id',
   ADMIN_DELIVERY_FLEET: '/admin/delivery-fleet',
+  ADMIN_DELIVERY_REPORTS: '/admin/delivery-reports',
   ADMIN_COD_SETTLEMENTS: '/admin/cod-settlements',
   ADMIN_EXPENSES: '/admin/expenses',
   ADMIN_RETURNS: '/admin/returns',

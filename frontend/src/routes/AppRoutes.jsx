@@ -75,6 +75,7 @@ import DeliveryDetails from '../pages/delivery/DeliveryDetails';
 import DeliveryHistory from '../pages/delivery/DeliveryHistory';
 import MyCodCollections from '../pages/delivery/MyCodCollections';
 import DeliveryPerformance from '../pages/delivery/DeliveryPerformance';
+const DeliveryReports = lazy(() => import('../pages/delivery/DeliveryReports'));
 
 import AdminDashboard from '../pages/admin/AdminDashboard';
 import BusinessDashboard from '../pages/admin/BusinessDashboard';
@@ -534,6 +535,14 @@ export default function AppRoutes() {
           }
         />
         <Route
+          path={ROUTES.DELIVERY_REPORTS}
+          element={
+            <PermissionRoute requiredPermissions={[PERMISSIONS.UPDATE_ASSIGNED_DELIVERY]}>
+              <DeliveryReports />
+            </PermissionRoute>
+          }
+        />
+        <Route
           path={ROUTES.DELIVERY_PERFORMANCE}
           element={
             <PermissionRoute requiredPermissions={[PERMISSIONS.VIEW_OWN_ANALYTICS]}>
@@ -881,6 +890,14 @@ export default function AppRoutes() {
           element={
             <PermissionRoute requiredPermissions={[PERMISSIONS.MANAGE_DELIVERY_PARTNERS]}>
               <DeliveryFleetManagement />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path={ROUTES.ADMIN_DELIVERY_REPORTS}
+          element={
+            <PermissionRoute requiredPermissions={[PERMISSIONS.VIEW_DELIVERY_REPORTS]}>
+              <DeliveryReports adminMode />
             </PermissionRoute>
           }
         />

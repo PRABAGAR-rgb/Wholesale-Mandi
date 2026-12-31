@@ -84,7 +84,7 @@ export default function DashboardHeader({ title, breadcrumbs = [], onOpenMobileS
     .map((r) => ({ role: r, ...ROLE_DASHBOARDS[r] }));
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gray-100 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-gray-100 bg-white/95 backdrop-blur print:hidden">
       <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-3">
           <button

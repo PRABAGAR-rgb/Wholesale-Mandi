@@ -103,6 +103,9 @@ export default function CustomerDashboard() {
               <Button to={ROUTES.CUSTOMER_ORDERS} variant="primary" size="sm">
                 My Orders ({data?.totalOrdersCount ?? 0})
               </Button>
+              <Button to={ROUTES.CUSTOMER_INVOICES} variant="outline" size="sm">
+                My Invoices
+              </Button>
               <Button to={ROUTES.CUSTOMER_REQUEST_QUOTATION} variant="outline" size="sm">
                 Request Bulk Quote
               </Button>
@@ -115,14 +118,20 @@ export default function CustomerDashboard() {
               <Button to={ROUTES.CUSTOMER_RETURNS} variant="outline" size="sm">
                 Returns &amp; Refunds
               </Button>
+              <Button to={ROUTES.CUSTOMER_PURCHASE_ANALYTICS} variant="ghost" size="sm">
+                Purchase Analytics
+              </Button>
+              <Button to={ROUTES.CUSTOMER_RECOMMENDATIONS} variant="ghost" size="sm">
+                Recommendations
+              </Button>
               <Button to={ROUTES.CART} variant="ghost" size="sm">
                 Wholesale Cart
               </Button>
               <Button to={ROUTES.WISHLIST} variant="ghost" size="sm">
-                Saved Wishlist
+                Wishlist
               </Button>
               <Button to={ROUTES.PROFILE_ADDRESSES} variant="ghost" size="sm">
-                Manage Saved Addresses
+                My Addresses
               </Button>
             </div>
           </div>

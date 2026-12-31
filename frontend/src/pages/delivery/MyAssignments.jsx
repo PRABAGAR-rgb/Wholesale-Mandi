@@ -8,6 +8,7 @@ import ErrorMessage from '../../components/common/ErrorMessage';
 import EmptyState from '../../components/common/EmptyState';
 import Pagination from '../../components/common/Pagination';
 import OrderStatusBadge from '../../components/orders/OrderStatusBadge';
+import ExportDeliveryReportButton from '../../components/delivery/ExportDeliveryReportButton';
 import { deliveryOpsService } from '../../services/deliveryOpsService';
 import { ROUTES } from '../../constants/routes';
 import { formatCurrency } from '../../utils/currencyFormatter';
@@ -65,6 +66,15 @@ export default function MyAssignments({ historyOnly = false }) {
       navItems={DELIVERY_NAV}
     >
       <div className="space-y-5">
+        {historyOnly && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-100 bg-white px-5 py-3.5 shadow-xs">
+            <div>
+              <h2 className="font-display text-sm font-bold text-dark">Completed &amp; Closed Delivery Records</h2>
+              <p className="text-xs text-muted">Export your complete delivery history in PDF, Excel (.xlsx), or CSV.</p>
+            </div>
+            <ExportDeliveryReportButton onError={setError} />
+          </div>
+        )}
         {error && <ErrorMessage message={error} onRetry={loadDeliveries} />}
         {loading ? (
           <LoadingSpinner label="Loading wholesale deliveries..." />
