@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Vegetables",
+    "categories": "Categories",
+    "prices": "Daily Rates",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "logout": "Logout"
+  },
+  "hero": {
+    "tagline": "Fresh Vegetables. Better Prices.",
+    "subtitle": "Bulk buying made simple for hotels, supermarkets, caterers, and retail vendors.",
+    "ctaBrowse": "Browse Wholesale Catalog",
+    "ctaRegister": "Open Buyer Account"
+  },
+  "common": {
+    "language": "Language",
+    "loading": "Loading...",
+    "offlineNotice": "You are offline. Live mandi prices & checkout require connectivity.",
+    "maintenanceNotice": "Scheduled platform maintenance is active."
+  }
+}

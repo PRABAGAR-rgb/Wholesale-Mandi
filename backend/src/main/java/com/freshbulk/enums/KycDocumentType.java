@@ -1,0 +1,14 @@
+package com.freshbulk.enums;
+
+public enum KycDocumentType {
+    AADHAAR_CARD,
+    PAN_CARD,
+    DRIVING_LICENCE,
+    VEHICLE_RC,
+    VEHICLE_INSURANCE,
+    ALT_GOVERNMENT_ID,
+    PUC_CERTIFICATE,
+    FITNESS_CERTIFICATE,
+    COMMERCIAL_PERMIT,
+    ADDRESS_PROOF
+}

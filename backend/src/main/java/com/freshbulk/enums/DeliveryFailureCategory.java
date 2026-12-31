@@ -1,0 +1,12 @@
+package com.freshbulk.enums;
+
+public enum DeliveryFailureCategory {
+    CUSTOMER_UNAVAILABLE,
+    INCORRECT_ADDRESS,
+    CUSTOMER_REFUSED,
+    PAYMENT_COLLECTION_FAILED,
+    VEHICLE_BREAKDOWN,
+    PRODUCT_QUALITY_ISSUE,
+    WEATHER_DISRUPTION,
+    OTHER
+}

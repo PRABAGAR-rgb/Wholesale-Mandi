@@ -1,0 +1,21 @@
+name: Staging & Approved Production Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      target_environment:
+        description: "Deployment target (staging first; production requires protected environment approval)"
+        required: true
+        default: "staging"
+        type: choice
+        options: ["staging", "production"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.target_environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pre-deploy health checklist note
+        run: |
+          echo "Target environment: ${{ github.event.inputs.target_environment }}"
+          echo "Ensure DB backup has been verified before running production rollout scripts via SSH/GitHub Secrets."

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Customer</strong>,</p>
+    <p style="margin:0 0 14px 0;">
+        Your wholesale order <strong th:text="${orderNumber}">AWM-20261224-000001</strong> has been <strong style="color:#DC2626;">CANCELLED</strong>.
+        Any reserved inventory has been released back to the marketplace.
+    </p>
+    <div style="margin:16px 0;padding:14px 16px;background-color:#FEF2F2;border:1px solid #FECACA;border-radius:10px;">
+        <p style="margin:0 0 4px 0;font-size:13px;color:#991B1B;"><strong>Cancellation Reason</strong></p>
+        <p style="margin:0;font-size:14px;color:#1F2937;" th:text="${cancellationReason}">Cancelled upon request</p>
+    </div>
+    <p style="margin:16px 0 0 0;" th:if="${actionUrl != null}">
+        <a th:href="${actionUrl}" style="display:inline-block;padding:10px 18px;background-color:#166534;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">
+            View Order Summary
+        </a>
+    </p>
+</section>
+</body>
+</html>

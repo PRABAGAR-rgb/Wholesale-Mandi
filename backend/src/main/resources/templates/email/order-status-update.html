@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Customer</strong>,</p>
+    <p style="margin:0 0 14px 0;">
+        Your wholesale order <strong th:text="${orderNumber}">AWM-20261224-000001</strong> has been updated to:
+        <strong style="color:#166534;" th:text="${orderStatus}">CONFIRMED</strong>.
+    </p>
+    <div style="margin:16px 0;padding:14px 16px;background-color:#F8FAF9;border:1px solid #E5E7EB;border-radius:10px;" th:if="${remarks != null and !#strings.isEmpty(remarks)}">
+        <p style="margin:0 0 4px 0;font-size:13px;color:#6B7280;"><strong>Update Details</strong></p>
+        <p style="margin:0;font-size:14px;color:#1F2937;" th:text="${remarks}">Your produce is being packed at the mandi.</p>
+    </div>
+    <p style="margin:16px 0 0 0;" th:if="${actionUrl != null}">
+        <a th:href="${actionUrl}" style="display:inline-block;padding:10px 18px;background-color:#166534;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">
+            View Order Details
+        </a>
+    </p>
+</section>
+</body>
+</html>

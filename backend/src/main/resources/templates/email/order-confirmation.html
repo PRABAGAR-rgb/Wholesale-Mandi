@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Customer</strong>,</p>
+    <p style="margin:0 0 14px 0;">
+        Thank you for placing your wholesale vegetable order with <strong>Arun Wholesale Mandi</strong>.
+        Your order <strong th:text="${orderNumber}">AWM-20261224-000001</strong> has been received and inventory has been reserved.
+    </p>
+    <div style="margin:18px 0;padding:14px 16px;background-color:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;">
+        <p style="margin:0 0 6px 0;font-size:14px;color:#14532D;"><strong>Order Summary</strong></p>
+        <p style="margin:0 0 4px 0;font-size:14px;color:#1F2937;">Order Number: <strong th:text="${orderNumber}">AWM-20261224-000001</strong></p>
+        <p style="margin:0 0 4px 0;font-size:14px;color:#1F2937;">Items Count: <strong th:text="${itemCount}">1</strong></p>
+        <p style="margin:0 0 4px 0;font-size:14px;color:#1F2937;">Delivery Method: <strong th:text="${deliveryMethod}">STANDARD</strong></p>
+        <p style="margin:0 0 4px 0;font-size:14px;color:#1F2937;" th:if="${scheduledDateText != null}">Scheduled Date: <strong th:text="${scheduledDateText}">-</strong></p>
+        <p style="margin:0 0 4px 0;font-size:14px;color:#1F2937;">Payment Method: <strong th:text="${paymentMethod}">CASH_ON_DELIVERY</strong></p>
+        <p style="margin:0;font-size:15px;color:#166534;">Order Total: <strong th:text="${totalAmount}">Rs. 0.00</strong></p>
+    </div>
+    <p style="margin:16px 0 0 0;" th:if="${actionUrl != null}">
+        <a th:href="${actionUrl}" style="display:inline-block;padding:10px 18px;background-color:#166534;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">
+            Track Wholesale Order
+        </a>
+    </p>
+</section>
+</body>
+</html>

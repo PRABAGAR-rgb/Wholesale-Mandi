@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Dear <strong th:text="${recipientName}">Wholesale Partner</strong>,</p>
+    <p style="margin:0 0 14px 0;">Your email address has been verified and your <strong>Arun Wholesale Mandi</strong> account is ready.</p>
+    <p style="margin:0 0 14px 0;" th:if="${pendingApproval}">
+        Your business application is currently awaiting administrator review. You will receive a separate email as soon as your approval is finalized.
+    </p>
+    <div th:unless="${pendingApproval}" style="margin:14px 0; padding:14px 16px; background-color:#F0FDF4; border-radius:10px;">
+        <p style="margin:0 0 8px 0; font-weight:600; color:#14532D;">What you can do right now:</p>
+        <ul style="margin:0; padding-left:18px; font-size:14px; color:#1F2937;">
+            <li>Browse fresh mandi categories and daily catalogue prices</li>
+            <li>Compare bulk quantity pricing tiers across vegetables</li>
+            <li>Save produce to your wishlist and manage business delivery addresses</li>
+        </ul>
+    </div>
+    <p style="margin:22px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">Sign In to Arun Wholesale Mandi</a>
+    </p>
+    <p style="margin:16px 0 0 0; font-size:14px; color:#1F2937;">
+        Regards,<br />
+        <strong>Arun Wholesale Mandi Team</strong>
+    </p>
+</section>
+</body>
+</html>

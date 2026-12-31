@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Dear <strong th:text="${recipientName}">User</strong>,</p>
+    <p style="margin:0 0 14px 0;">Thank you for registering with <strong>Arun Wholesale Mandi</strong>.</p>
+    <p style="margin:0 0 12px 0;">Your email verification code is:</p>
+    <div style="margin:18px 0; padding:16px; background-color:#F0FDF4; border:1px dashed #166534; border-radius:10px; text-align:center;">
+        <span style="font-size:30px; font-weight:700; letter-spacing:8px; color:#14532D; font-family:monospace;" th:text="${otpCode}">000000</span>
+    </div>
+    <p style="margin:0 0 10px 0; font-size:14px; color:#1F2937;">
+        This verification code is valid for <strong th:text="${expiryMinutes}">10</strong> minutes.
+    </p>
+    <p style="margin:0 0 18px 0; font-size:14px; color:#6B7280;">
+        Please do not share this code with anyone.
+    </p>
+    <p style="margin:18px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">Verify Email Address</a>
+    </p>
+    <p style="margin:18px 0 0 0; font-size:14px; color:#1F2937;">
+        Regards,<br />
+        <strong>Arun Wholesale Mandi Team</strong>
+    </p>
+</section>
+</body>
+</html>

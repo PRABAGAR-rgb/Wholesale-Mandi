@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Administrator</strong>,</p>
+    <p style="margin:0 0 14px 0;">You have been invited as an Administrator on <strong>Arun Wholesale Mandi (FreshBulk)</strong>.</p>
+    <p style="margin:0 0 16px 0;">Use the single-use activation link below to set your own password and activate your administrator account. This invitation expires in <strong>24 hours</strong>.</p>
+    <p style="margin:22px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">Set Password &amp; Activate Account</a>
+    </p>
+    <p style="margin:16px 0 0 0; font-size:13px; color:#6B7280;">For security, never share your activation link or password with anyone.</p>
+</section>
+</body>
+</html>

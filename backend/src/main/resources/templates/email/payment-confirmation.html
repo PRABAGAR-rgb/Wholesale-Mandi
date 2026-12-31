@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Customer</strong>,</p>
+    <p style="margin:0 0 14px 0;">Payment for order <strong th:text="${orderNumber}">FB-2026-000001</strong> has been recorded. Reference: <strong th:text="${transactionRef}">TXN</strong>.</p>
+    <p style="margin:0 0 14px 0;">Amount: <strong th:text="${amount}">INR 0.00</strong></p>
+</section>
+</body>
+</html>

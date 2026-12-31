@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" rx="24" fill="#F0FDF4" />
+  <circle cx="200" cy="145" r="76" fill="#DCFCE7" />
+  <path d="M236 92C200 92 168 114 162 156C204 150 230 124 236 92Z" fill="#22C55E" />
+  <path d="M164 168C176 142 198 120 226 104" stroke="#166534" stroke-width="6" stroke-linecap="round" />
+  <text x="200" y="252" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="16" font-weight="600">FreshBulk Produce</text>
+</svg>

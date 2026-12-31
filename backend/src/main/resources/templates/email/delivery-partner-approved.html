@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Delivery Partner</strong>,</p>
+    <p style="margin:0 0 14px 0;">Your delivery partner application on <strong>Arun Wholesale Mandi (FreshBulk)</strong> has been <strong>approved</strong>.</p>
+    <p style="margin:0 0 16px 0;">You can now sign in to access your delivery partner dashboard.</p>
+    <p style="margin:18px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">Sign In to Delivery Dashboard</a>
+    </p>
+</section>
+</body>
+</html>

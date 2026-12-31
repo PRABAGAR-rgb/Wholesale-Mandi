@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Administrator</strong>,</p>
+    <p style="margin:0 0 14px 0;">A wholesale vegetable product has been submitted for approval on <strong>Arun Wholesale Mandi</strong>:</p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="background-color:#F0FDF4; border:1px solid #DCFCE7; border-radius:8px; margin:0 0 16px 0; font-size:14px;">
+        <tr><td style="font-weight:600; width:140px;">Product:</td><td th:text="${productName}">Fresh Tomato</td></tr>
+        <tr><td style="font-weight:600;">SKU:</td><td th:text="${productSku}">AWM-TOM-0001</td></tr>
+        <tr><td style="font-weight:600;">Supplier:</td><td th:text="${supplierName}">Supplier</td></tr>
+        <tr><td style="font-weight:600;">Base Price:</td><td th:text="${priceSummary}">₹30.00 / KG</td></tr>
+    </table>
+    <p style="margin:18px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">Review Product Approvals</a>
+    </p>
+</section>
+</body>
+</html>

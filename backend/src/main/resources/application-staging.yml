@@ -1,0 +1,24 @@
+spring:
+  jpa:
+    show-sql: false
+
+app:
+  swagger:
+    enabled: false
+  seed:
+    dev-data: false
+  jwt:
+    cookie:
+      secure: true
+      same-site: Lax
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    '[com.freshbulk]': INFO
+    '[org.springframework.security]': WARN

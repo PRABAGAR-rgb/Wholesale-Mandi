@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(subjectHeading, bodyContent)">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${subjectHeading}">Arun Wholesale Mandi</title>
+</head>
+<body style="margin:0; padding:0; background-color:#F0FDF4; font-family:Inter, Arial, Helvetica, sans-serif; color:#1F2937;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F0FDF4; padding:24px 12px;">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px; background-color:#FFFFFF; border-radius:14px; overflow:hidden; border:1px solid #DCFCE7;">
+                <tr>
+                    <td style="background-color:#166534; padding:22px 28px; color:#FFFFFF;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td>
+                                    <span style="display:inline-block; font-size:20px; font-weight:700; letter-spacing:0.2px; color:#FFFFFF;">Arun Wholesale Mandi</span>
+                                    <div style="font-size:12px; color:#BBF7D0; margin-top:4px;">FreshBulk &middot; Fresh Vegetables. Better Prices.</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:28px; font-size:15px; line-height:1.6; color:#1F2937;">
+                        <h1 style="margin:0 0 16px 0; font-size:21px; line-height:1.3; color:#14532D;" th:text="${subjectHeading}">Notification</h1>
+                        <div th:replace="${bodyContent}"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="background-color:#F0FDF4; padding:18px 28px; border-top:1px solid #DCFCE7; font-size:12px; line-height:1.5; color:#6B7280;">
+                        <p style="margin:0 0 6px 0;">Need assistance? Contact marketplace support via the Contact Us page on <a th:href="${frontendUrl}" style="color:#166534; text-decoration:underline;">Arun Wholesale Mandi</a>.</p>
+                        <p style="margin:0;">This is an automated service email from Arun Wholesale Mandi (FreshBulk). Please never share OTP codes or passwords with anyone.</p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

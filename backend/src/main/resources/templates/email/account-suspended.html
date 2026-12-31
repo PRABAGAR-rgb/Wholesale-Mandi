@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">User</strong>,</p>
+    <p style="margin:0 0 14px 0;">Your account status on <strong>Arun Wholesale Mandi (FreshBulk)</strong> has been updated to <strong th:text="${statusLabel}">SUSPENDED</strong>.</p>
+    <div th:if="${reason}" style="margin:14px 0; padding:12px 14px; background-color:#FEF2F2; border-left:4px solid #DC2626; border-radius:6px; font-size:14px;">
+        <strong>Reason:</strong> <span th:text="${reason}">Policy review.</span>
+    </div>
+    <p style="margin:16px 0 0 0; font-size:13px; color:#6B7280;">All active sessions have been signed out. Contact platform support if you believe this action was made in error.</p>
+</section>
+</body>
+</html>

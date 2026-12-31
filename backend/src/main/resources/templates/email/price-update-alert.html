@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Wholesale Partner</strong>,</p>
+    <p style="margin:0 0 14px 0;">Wholesale pricing has been updated for <strong th:text="${productName}">Tomato</strong> (<span th:text="${productSku}">AWM-TOM-0001</span>) on <strong>Arun Wholesale Mandi</strong>:</p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="background-color:#F0FDF4; border:1px solid #DCFCE7; border-radius:8px; margin:0 0 16px 0; font-size:14px;">
+        <tr><td style="font-weight:600; width:140px;">Previous Price:</td><td th:text="${oldPriceText}">₹30.00 / KG</td></tr>
+        <tr><td style="font-weight:600;">Updated Price:</td><td th:text="${newPriceText}">₹28.00 / KG</td></tr>
+        <tr><td style="font-weight:600;">Reason:</td><td th:text="${reason}">Daily market update</td></tr>
+    </table>
+    <p style="margin:18px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">View Wholesale Price</a>
+    </p>
+</section>
+</body>
+</html>

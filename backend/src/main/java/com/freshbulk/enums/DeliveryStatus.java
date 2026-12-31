@@ -1,0 +1,20 @@
+package com.freshbulk.enums;
+
+public enum DeliveryStatus {
+    PENDING,
+    PENDING_ASSIGNMENT,
+    ASSIGNED,
+    ACCEPTED,
+    READY_FOR_PICKUP,
+    PICKED_UP,
+    IN_TRANSIT,
+    OUT_FOR_DELIVERY,
+    ARRIVED,
+    DELIVERED,
+    FAILED,
+    DELIVERY_FAILED,
+    RESCHEDULED,
+    RETURNED,
+    RETURN_TO_WAREHOUSE,
+    CANCELLED
+}

@@ -1,0 +1,28 @@
+spring:
+  jpa:
+    show-sql: true
+
+app:
+  swagger:
+    enabled: true
+  cors:
+    allowed-origins: ${FRONTEND_URL:http://localhost:5173,http://127.0.0.1:5173}
+  seed:
+    dev-data: ${APP_SEED_DEV_DATA:true}
+  jwt:
+    cookie:
+      secure: false
+      same-site: Lax
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+logging:
+  level:
+    '[com.freshbulk]': DEBUG
+    '[org.springframework.security]': INFO

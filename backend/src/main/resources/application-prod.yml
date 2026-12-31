@@ -1,0 +1,38 @@
+spring:
+  jpa:
+    show-sql: false
+
+server:
+  forward-headers-strategy: framework
+
+app:
+  swagger:
+    enabled: false
+  seed:
+    dev-data: false
+  jwt:
+    cookie:
+      secure: true
+      same-site: Strict
+  security:
+    trusted-proxies: ${TRUSTED_PROXY_IPS:127.0.0.1,::1}
+    reports-rate-limit-per-min: ${RATE_LIMIT_REPORTS_PER_MIN:10}
+    assistant-rate-limit-per-min: ${RATE_LIMIT_ASSISTANT_PER_MIN:20}
+    general-rate-limit-per-min: ${RATE_LIMIT_GENERAL_PER_MIN:120}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+management:
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    root: WARN
+    '[com.freshbulk]': INFO
+    '[org.springframework.security]': WARN

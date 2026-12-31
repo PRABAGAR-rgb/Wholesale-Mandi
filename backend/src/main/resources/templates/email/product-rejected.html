@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Supplier Partner</strong>,</p>
+    <p style="margin:0 0 14px 0;">Your wholesale vegetable submission <strong th:text="${productName}">Tomato</strong> (<span th:text="${productSku}">AWM-TOM-0001</span>) requires updates before it can be approved.</p>
+    <div style="background-color:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:12px 16px; margin:0 0 16px 0; color:#991B1B; font-size:14px;">
+        <strong>Reason:</strong> <span th:text="${reason}">Incomplete details</span>
+    </div>
+    <p style="margin:18px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">Edit &amp; Resubmit Product</a>
+    </p>
+</section>
+</body>
+</html>

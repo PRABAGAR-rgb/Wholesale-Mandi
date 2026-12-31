@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    show-sql: false
+
+app:
+  swagger:
+    enabled: true
+  seed:
+    dev-data: false
+  jwt:
+    cookie:
+      secure: false
+      same-site: Lax
+  mail:
+    enabled: false
+
+logging:
+  level:
+    '[com.freshbulk]': INFO

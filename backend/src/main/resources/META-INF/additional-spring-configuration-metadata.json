@@ -1,0 +1,50 @@
+{
+  "properties": [
+    {
+      "name": "app.version",
+      "type": "java.lang.String",
+      "description": "Application semantic version reported by health endpoints and OpenAPI.",
+      "defaultValue": "1.0.0"
+    },
+    {
+      "name": "app.cors.allowed-origins",
+      "type": "java.lang.String",
+      "description": "Comma-separated list of allowed CORS frontend origins.",
+      "defaultValue": "http://localhost:5173"
+    },
+    {
+      "name": "app.swagger.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether Swagger UI and OpenAPI docs endpoints are publicly permitted.",
+      "defaultValue": false
+    },
+    {
+      "name": "app.seed.dev-data",
+      "type": "java.lang.Boolean",
+      "description": "Enables development demonstration vegetable and supplier seed data on startup.",
+      "defaultValue": false
+    },
+    {
+      "name": "app.super-admin.bootstrap-enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enables idempotent initial Super Admin creation at startup when none exists.",
+      "defaultValue": false
+    },
+    {
+      "name": "app.super-admin.name",
+      "type": "java.lang.String",
+      "description": "Display name used when bootstrapping the initial Super Admin account.",
+      "defaultValue": "FreshBulk Super Admin"
+    },
+    {
+      "name": "app.super-admin.email",
+      "type": "java.lang.String",
+      "description": "Email address for the initial Super Admin account (supplied via environment variable)."
+    },
+    {
+      "name": "app.super-admin.password",
+      "type": "java.lang.String",
+      "description": "Initial bootstrap password for the Super Admin account (supplied via environment variable)."
+    }
+  ]
+}

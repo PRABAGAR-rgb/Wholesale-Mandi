@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Administrator</strong>,</p>
+    <p style="margin:0 0 14px 0;">A new wholesale supplier application has been submitted on <strong>Arun Wholesale Mandi (FreshBulk)</strong> and requires verification review after email confirmation.</p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="8" border="0" style="background-color:#F0FDF4; border-radius:8px; font-size:13px; margin:14px 0;">
+        <tr>
+            <td style="color:#6B7280; width:140px;">Business Name:</td>
+            <td style="font-weight:600; color:#1F2937;" th:text="${businessName}">Supplier Farm</td>
+        </tr>
+        <tr>
+            <td style="color:#6B7280;">Submitted By:</td>
+            <td style="font-weight:600; color:#1F2937;" th:text="${applicantName}">Applicant</td>
+        </tr>
+    </table>
+    <p style="margin:18px 0;">
+        <a th:href="${actionUrl}" style="display:inline-block; background-color:#166534; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:600; font-size:14px;">Review Supplier Applications</a>
+    </p>
+</section>
+</body>
+</html>

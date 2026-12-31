@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" rx="32" fill="#ECFDF5" />
+  <circle cx="490" cy="110" r="85" fill="#BBF7D0" opacity="0.7" />
+  <circle cx="140" cy="390" r="105" fill="#DCFCE7" />
+  <!-- Wooden Crate Base -->
+  <rect x="110" y="250" width="420" height="145" rx="18" fill="#B45309" />
+  <rect x="128" y="268" width="384" height="28" rx="6" fill="#D97706" />
+  <rect x="128" y="310" width="384" height="28" rx="6" fill="#D97706" />
+  <rect x="128" y="352" width="384" height="26" rx="6" fill="#92400E" />
+  <!-- Leafy Greens -->
+  <ellipse cx="195" cy="235" rx="62" ry="44" fill="#15803D" />
+  <ellipse cx="220" cy="222" rx="48" ry="38" fill="#22C55E" />
+  <!-- Tomatoes -->
+  <circle cx="305" cy="225" r="42" fill="#DC2626" />
+  <circle cx="352" cy="238" r="36" fill="#EF4444" />
+  <path d="M300 183L305 196L316 186" stroke="#166534" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Carrots -->
+  <path d="M402 248L478 188L495 212L414 260Z" fill="#F97316" />
+  <path d="M482 192C498 175 516 172 526 176C515 192 502 200 492 204Z" fill="#16A34A" />
+  <!-- Onions -->
+  <ellipse cx="255" cy="245" rx="34" ry="30" fill="#A855F7" />
+  <ellipse cx="255" cy="242" rx="26" ry="22" fill="#C084FC" />
+  <!-- Potatoes -->
+  <ellipse cx="432" cy="242" rx="40" ry="28" fill="#D97706" />
+  <ellipse cx="445" cy="246" rx="32" ry="22" fill="#F59E0B" />
+  <!-- Floating Badge -->
+  <rect x="44" y="42" width="230" height="62" rx="16" fill="#FFFFFF" />
+  <circle cx="78" cy="73" r="16" fill="#DCFCE7" />
+  <path d="M85 65C76 65 70 71 69 81C79 80 84 74 85 65Z" fill="#166534" />
+  <text x="106" y="69" fill="#1F2937" font-family="sans-serif" font-size="14" font-weight="700">Wholesale Grade A</text>
+  <text x="106" y="88" fill="#6B7280" font-family="sans-serif" font-size="12">Bulk Crates &amp; Sacks</text>
+</svg>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Applicant</strong>,</p>
+    <p style="margin:0 0 14px 0;">Your delivery partner application on <strong>Arun Wholesale Mandi (FreshBulk)</strong> was not approved following review.</p>
+    <div style="margin:14px 0; padding:12px 14px; background-color:#FEF2F2; border-left:4px solid #DC2626; border-radius:6px; font-size:14px;">
+        <strong>Reason:</strong> <span th:text="${reason}">Review criteria not met.</span>
+    </div>
+    <p style="margin:16px 0 0 0; font-size:13px; color:#6B7280;">Contact marketplace support if you need assistance.</p>
+</section>
+</body>
+</html>

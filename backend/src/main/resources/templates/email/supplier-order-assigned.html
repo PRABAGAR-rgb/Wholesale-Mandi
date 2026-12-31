@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{email/base-layout :: layout(subjectHeading=${subjectHeading}, bodyContent=~{::section})}">
+<body>
+<section>
+    <p style="margin:0 0 14px 0;">Hello <strong th:text="${recipientName}">Supplier</strong>,</p>
+    <p style="margin:0 0 14px 0;">
+        A new wholesale fulfillment <strong th:text="${fulfillmentNumber}">AWM-20261224-000001-S01</strong>
+        (Order <strong th:text="${orderNumber}">AWM-20261224-000001</strong>) has been assigned to your store.
+    </p>
+    <div style="margin:16px 0;padding:14px 16px;background-color:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;">
+        <p style="margin:0 0 4px 0;font-size:14px;color:#1F2937;">Customer: <strong th:text="${customerName}">Buyer</strong></p>
+        <p style="margin:0 0 4px 0;font-size:14px;color:#1F2937;">Line Items: <strong th:text="${itemCount}">1</strong></p>
+        <p style="margin:0;font-size:15px;color:#166534;">Fulfillment Subtotal: <strong th:text="${subtotalAmount}">Rs. 0.00</strong></p>
+    </div>
+    <p style="margin:16px 0 0 0;" th:if="${actionUrl != null}">
+        <a th:href="${actionUrl}" style="display:inline-block;padding:10px 18px;background-color:#166534;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">
+            Open Supplier Orders
+        </a>
+    </p>
+</section>
+</body>
+</html>
